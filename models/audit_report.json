@@ -1,0 +1,76 @@
+{
+  "project": "astroturfgraph-youtube",
+  "generated_at": "2026-12-03T07:59:45.811132+00:00",
+  "verdict": "PASS",
+  "score": "5/5",
+  "privacy_guarantee": "ZERO PII \u2014 All author IDs hashed in-memory with Salted SHA-256 (ACC_<12-hex>); zero usernames or avatars stored.",
+  "corpus_summary": {
+    "total_videos": 36,
+    "wave0_train_accounts": 490,
+    "wave1_test_accounts": 475,
+    "total_edges": 13217,
+    "duckdb_size_mb": 2.262
+  },
+  "ablation_wave1_inductive": {
+    "text_only": {
+      "roc_auc": 0.555,
+      "pr_auc": 0.1821,
+      "f1_score": 0.2935,
+      "loyal_fan_fpr": 0.375
+    },
+    "xgb_text_blind": {
+      "roc_auc": 0.9974,
+      "pr_auc": 0.9882,
+      "f1_score": 0.9371,
+      "loyal_fan_fpr": 0.0
+    },
+    "graphsage_text_blind": {
+      "roc_auc": 0.9995,
+      "pr_auc": 0.9973,
+      "f1_score": 0.9737,
+      "loyal_fan_fpr": 0.0
+    }
+  },
+  "checks": [
+    {
+      "id": "text_blind_xgb_auc_ge_0_90",
+      "label": "Wave-1 Inductive XGBoost (Text-Blind) ROC-AUC >= 0.90",
+      "passed": true,
+      "observed": 0.9974,
+      "threshold": ">= 0.90"
+    },
+    {
+      "id": "graphsage_auc_ge_0_90",
+      "label": "Wave-1 Inductive Pure-PyTorch GraphSAGE ROC-AUC >= 0.90",
+      "passed": true,
+      "observed": 0.9995,
+      "threshold": ">= 0.90"
+    },
+    {
+      "id": "text_only_fails_paraphrase_auc_lt_0_70",
+      "label": "Text-Only Baseline fails AI-Paraphrase stress test (ROC-AUC < 0.70)",
+      "passed": true,
+      "observed": 0.555,
+      "threshold": "< 0.70"
+    },
+    {
+      "id": "loyal_fan_fpr_under_5pct",
+      "label": "Loyal 1-Channel Early Fan False Positive Rate <= 5.0%",
+      "passed": true,
+      "observed": {
+        "xgb_fpr": 0.0,
+        "graphsage_fpr": 0.0
+      },
+      "threshold": "<= 0.05"
+    },
+    {
+      "id": "duckdb_size_under_10mb",
+      "label": "Precomputed DuckDB forensic store < 10 MB (ultra-lean VPS footprint)",
+      "passed": true,
+      "observed": "2.262 MB",
+      "threshold": "< 10 MB"
+    }
+  ],
+  "academic_caveat": "Layer-1 Controlled AI-Paraphrase & Loyal-Fan Defense PASSED strictly on inductive Wave-1 unseen videos/accounts. Layer-2 real-world field validation on 50-100 live Indonesian YouTube videos (using ingestion/yt_api_collector.py and dual-annotator Cohen's Kappa >= 0.75 ground truth) remains the Phase-2 Tugas Akhir empirical milestone.",
+  "vps_suitability": "PASS \u2014 Production container ships only FastAPI + Uvicorn + DuckDB + Pydantic (zero PyTorch/XGBoost runtime); projected RAM ~45-65 MiB inside 256 MiB cgroup limit."
+}

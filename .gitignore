@@ -1,0 +1,26 @@
+# Raw collected data & secrets
+data/raw/
+.env
+.env.*
+
+# Track processed DuckDB & audit report for reproducible deployment
+!data/processed/
+!data/processed/astroturf.duckdb
+!models/
+!models/audit_report.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db

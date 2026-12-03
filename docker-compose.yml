@@ -1,0 +1,8 @@
+services:
+  astroturfgraph:
+    container_name: astroturfgraph-youtube
+    build: .
+    ports:
+      - "127.0.0.1:8103:8000"
+    mem_limit: 256m
+    restart: unless-stopped
